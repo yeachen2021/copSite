@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="衡石精密科技有限公司官网。精密减速机、直线模组、工业传感器与伺服驱动，服务智能装备制造商。">
+  <title>衡石精密科技有限公司</title>
+  <style>
+    :root {
+      --ink: #1b2430;
+      --navy: #16324f;
+      --navy-2: #1f4468;
+      --copper: #c46b2c;
+      --copper-2: #a8561d;
+      --paper: #f6f3ee;
+      --card: #ffffff;
+      --line: #e4ddd2;
+      --muted: #5e6874;
+      --ok: #1f7a4d;
+      --shadow: 0 16px 40px rgba(22, 50, 79, 0.08);
+      --header: 72px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.65 "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      background: #fff;
+      padding: 8px 12px;
+      z-index: 100;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header);
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 0 0 auto;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand strong { display: block; font-size: 16px; line-height: 1.1; }
+    .brand span { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; }
+    .nav { margin-left: auto; }
+    .nav > ul {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav a, .nav button.nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 5px;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    .nav a[aria-current="page"], .nav a:hover, .nav button.nav-link:hover {
+      color: var(--copper-2);
+      background: #f8efe6;
+    }
+    .has-sub { position: relative; }
+    .nav .sub {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 168px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 8px;
+      list-style: none;
+      margin: 0;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .has-sub:hover > .sub, .has-sub:focus-within > .sub { display: flex; }
+    .sub a { display: block; width: 100%; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn, .menu-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--navy);
+    }
+    .menu-btn { display: none; }
+    .hero {
+      position: relative;
+      min-height: 520px;
+      color: #fff;
+      background: #10263c;
+      overflow: hidden;
+    }
+    .hero-slide {
+      display: none;
+      min-height: 520px;
+      padding: 88px 0 72px;
+      background:
+        radial-gradient(circle at 82% 30%, rgba(196, 107, 44, 0.35), transparent 28%),
+        linear-gradient(120deg, #10263c 0%, #1c4568 55%, #24557d 100%);
+    }
+    .hero-slide.active { display: block; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #f0c39a;
+      letter-spacing: 0.16em;
+      font-size: 13px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+    .hero p { margin: 0 0 28px; max-width: 34em; color: #d7e3ee; font-size: 18px; }
+    .hero-art {
+      min-height: 280px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .dots { display: flex; gap: 8px; margin-top: 28px; }
+    .dots button {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.4);
+      padding: 0;
+    }
+    .dots button.active { width: 28px; background: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--copper);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn:hover { background: var(--copper-2); }
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(255,255,255,0.45);
+      color: #fff;
+    }
+    .btn-line {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--navy);
+    }
+    .section { padding: 72px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .section h2, .page-title {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+    }
+    .lead { margin: 10px 0 0; color: var(--muted); max-width: 40em; }
+    .hot-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .card-row {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(220px, 1fr);
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+    .product-card, .news-card, .industry-card, .plain-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-snap-align: start;
+    }
+    .thumb {
+      height: 150px;
+      background: linear-gradient(160deg, #e8eef4, #f7f1ea);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .product-card .body, .news-card .body, .industry-card .body, .plain-card { padding: 16px 16px 18px; }
+    .product-card h3, .news-card h3, .industry-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .about-band {
+      background: #fff;
+      border-block: 1px solid var(--line);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .stat {
+      background: var(--paper);
+      border-radius: 16px;
+      padding: 18px 14px;
+    }
+    .stat strong { display: block; font-size: 28px; color: var(--navy); }
+    .industry-grid, .product-grid, .news-grid, .three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .partner-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+    .partner {
+      min-height: 84px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tabs button {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    .tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .news-feature {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 16px;
+    }
+    .news-list { display: grid; gap: 10px; }
+    .news-list a {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .news-list .mini {
+      border-radius: 10px;
+      background: #e8eef4;
+      min-height: 64px;
+    }
+    .page-banner {
+      background: linear-gradient(120deg, #16324f, #24557d);
+      color: #fff;
+      padding: 48px 0 36px;
+    }
+    .crumb { color: #d5e2ee; font-size: 14px; margin-bottom: 10px; }
+    .subnav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: -22px auto 0;
+      position: relative;
+    }
+    .subnav a, .subnav button {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    .subnav a.active, .subnav button.active { background: var(--copper); color: #fff; border-color: var(--copper); }
+    .catalog {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+    }
+    .side {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      height: fit-content;
+    }
+    .side a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .side a.active, .side a:hover { background: #f8efe6; color: var(--copper-2); }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .toolbar input, .field input, .field textarea, .field select {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+    }
+    .toolbar input { max-width: 320px; }
+    .detail {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .spec {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    .spec th, .spec td {
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 0;
+    }
+    .timeline { display: grid; gap: 12px; }
+    .timeline article {
+      background: #fff;
+      border-left: 4px solid var(--copper);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .note { color: var(--muted); font-size: 14px; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .err { color: #b42318; }
+    .site-footer {
+      background: var(--navy);
+      color: #e7eef5;
+      padding: 48px 0 24px;
+      margin-top: 24px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+      gap: 24px;
+    }
+    .site-footer h2 { font-size: 16px; margin: 0 0 12px; }
+    .site-footer a, .site-footer p { color: #d5e0ea; }
+    .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .copy {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: #b7c6d4;
+      font-size: 13px;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 28, 40, 0.55);
+      display: none;
+      z-index: 60;
+      padding: 12vh 16px 16px;
+    }
+    .overlay.open { display: block; }
+    .search-panel, .modal-panel {
+      width: min(680px, 100%);
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .search-results { display: grid; gap: 8px; margin-top: 12px; max-height: 50vh; overflow: auto; }
+    .search-results a, .download-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .mobile-panel { display: none; }
+    .video-card button { width: 100%; text-align: left; border: 0; background: transparent; padding: 0; }
+    .play {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--copper);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    @media (max-width: 1360px) {
+      .nav { display: none; }
+      .menu-btn { display: inline-grid; place-items: center; }
+      .mobile-panel.open {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: var(--header);
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 16px 18px;
+        box-shadow: var(--shadow);
+      }
+      .mobile-panel a, .mobile-panel button.nav-link {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 12px 8px;
+        border: 0;
+        background: transparent;
+      }
+      .mobile-group { color: var(--muted); font-size: 12px; margin: 8px 8px 0; }
+    }
+    @media (max-width: 980px) {
+      .hero, .hero-slide { min-height: 0; }
+      .hero-slide { padding: 36px 0 40px; }
+      .hero-grid, .hot-layout, .about-grid, .news-feature, .catalog, .detail, .form-grid, .foot-grid {
+        grid-template-columns: 1fr;
+      }
+      .catalog { display: flex; flex-direction: column; }
+      .catalog > div { order: 1; }
+      .catalog > .side { order: 2; }
+      .stats, .industry-grid, .product-grid, .news-grid, .three { grid-template-columns: 1fr 1fr; }
+      .partner-row { grid-template-columns: repeat(3, 1fr); }
+      .section { padding: 48px 0; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 1280px) {
+      .brand span span { display: none; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(var(--max), calc(100% - 24px)); }
+      .stats, .industry-grid, .product-grid, .news-grid, .three, .partner-row { grid-template-columns: 1fr; }
+      .brand span span { display: none; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 16px; }
+      .hero-art { min-height: 180px; }
+      .news-list a { grid-template-columns: 72px 1fr; }
+      .page-banner { padding: 28px 0 22px; }
+      .toolbar { flex-wrap: nowrap; }
+      .toolbar input { max-width: none; flex: 1; }
+      body { padding-bottom: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/" aria-label="衡石精密首页">
+        <span class="brand-mark">衡</span>
+        <span><strong>衡石精密</strong><span>HENGSHI PRECISION</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <ul>
+          <li><a href="#/" data-nav="home">首页</a></li>
+          <li class="has-sub">
+            <a href="#/about" data-nav="about">关于衡石</a>
+            <ul class="sub">
+              <li><a href="#/about">公司简介</a></li>
+              <li><a href="#/about/history">发展历程</a></li>
+              <li><a href="#/about/culture">企业文化</a></li>
+              <li><a href="#/about/honor">企业荣誉</a></li>
+              <li><a href="#/about/rd">研发能力</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <a href="#/products" data-nav="products">产品展示</a>
+            <ul class="sub" id="product-sub"></ul>
+          </li>
+          <li><a href="#/industries" data-nav="industries">行业应用</a></li>
+          <li class="has-sub">
+            <a href="#/service" data-nav="service">服务支持</a>
+            <ul class="sub">
+              <li><a href="#/service">定制服务</a></li>
+              <li><a href="#/service/network">交付网络</a></li>
+              <li><a href="#/service/after">售后服务</a></li>
+              <li><a href="#/service/partners">合作伙伴</a></li>
+            </ul>
+          </li>
+          <li class="has-sub">
+            <a href="#/news" data-nav="news">新闻资讯</a>
+            <ul class="sub">
+              <li><a href="#/news/company">企业新闻</a></li>
+              <li><a href="#/news/expo">展会资讯</a></li>
+              <li><a href="#/news/product">产品资讯</a></li>
+            </ul>
+          </li>
+          <li><a href="#/videos" data-nav="videos">视频中心</a></li>
+          <li><a href="#/downloads" data-nav="downloads">资料下载</a></li>
+          <li><a href="#/contact" data-nav="contact">联系我们</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="打开搜索">⌕</button>
+        <button class="menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="打开菜单">☰</button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobile-panel"></div>
+  </header>
+
+  <main id="main"></main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div>
+        <h2>衡石精密科技有限公司</h2>
+        <p>面向智能装备制造商，提供精密传动、传感和执行组件。本站为单页演示站点，内容保存在当前页面中。</p>
+      </div>
+      <div>
+        <h2>关于我们</h2>
+        <ul>
+          <li><a href="#/about">公司简介</a></li>
+          <li><a href="#/about/history">发展历程</a></li>
+          <li><a href="#/about/rd">研发能力</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>产品中心</h2>
+        <ul id="footer-products"></ul>
+      </div>
+      <div>
+        <h2>联系我们</h2>
+        <p>服务热线 400-860-2718</p>
+        <p>浙江省宁波市高新区凌云路 18 号</p>
+        <p>sales@hengshi-precision.example</p>
+      </div>
+    </div>
+    <div class="wrap copy">© 2026 衡石精密科技有限公司。演示站点，无后端、无数据库。</div>
+  </footer>
+
+  <div class="overlay" id="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="search-panel">
+      <div class="section-head" style="margin-bottom:12px">
+        <h2 id="search-title" style="font-size:22px">站内搜索</h2>
+        <button class="btn btn-line" id="search-close" type="button">关闭</button>
+      </div>
+      <input id="search-input" type="search" placeholder="搜索产品、行业或新闻" autocomplete="off">
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="video-overlay" role="dialog" aria-modal="true" aria-labelledby="video-title">
+    <div class="modal-panel">
+      <div class="section-head" style="margin-bottom:12px">
+        <h2 id="video-title" style="font-size:22px">视频说明</h2>
+        <button class="btn btn-line" id="video-close" type="button">关闭</button>
+      </div>
+      <div class="hero-art" style="min-height:220px;color:var(--navy)">
+        <div class="play" aria-hidden="true">▶</div>
+      </div>
+      <p id="video-copy" class="lead"></p>
+    </div>
+  </div>
+
+  <script>
+    const categories = [
+      { id: "reducer", name: "精密减速机", blurb: "谐波与行星减速，服务关节和转台。" },
+      { id: "module", name: "直线模组", blurb: "同步带与丝杠模组，覆盖搬运和点胶。" },
+      { id: "sensor", name: "工业传感器", blurb: "位移、压力与接近检测。" },
+      { id: "servo", name: "伺服驱动", blurb: "紧凑驱动器与成套电机。" },
+      { id: "gripper", name: "电动夹爪", blurb: "平行夹持与柔性抓取。" },
+      { id: "vision", name: "视觉光源", blurb: "条形、环形与同轴光源。" }
+    ];
+
+    const products = [
+      { id: "hs-r20", cat: "reducer", name: "HS-R20 谐波减速机", model: "HS-R20", hot: true, summary: "中空孔径 14 mm，适合协作机器人腕部。", specs: [["减速比", "50 / 80 / 100"], ["额定转矩", "20 N·m"], ["回程间隙", "≤ 20 arcsec"]] },
+      { id: "hs-r32", cat: "reducer", name: "HS-R32 行星减速机", model: "HS-R32", hot: true, summary: "两级行星结构，适合重载转台。", specs: [["减速比", "10–100"], ["额定转矩", "48 N·m"], ["防护等级", "IP65"]] },
+      { id: "hs-l120", cat: "module", name: "HS-L120 同步带模组", model: "HS-L120", hot: true, summary: "高速往复搬运，行程可按工位定制。", specs: [["行程", "200–2000 mm"], ["重复定位", "±0.05 mm"], ["最高速度", "1.5 m/s"]] },
+      { id: "hs-l80", cat: "module", name: "HS-L80 滚珠丝杠模组", model: "HS-L80", hot: false, summary: "高刚性点胶与检测工位。", specs: [["导程", "5 / 10 mm"], ["重复定位", "±0.01 mm"], ["负载", "25 kg"]] },
+      { id: "hs-s10", cat: "sensor", name: "HS-S10 激光位移传感器", model: "HS-S10", hot: true, summary: "用于高度差和平面度在线检测。", specs: [["量程", "±10 mm"], ["重复精度", "1 μm"], ["输出", "模拟量 / EtherCAT"]] },
+      { id: "hs-s04", cat: "sensor", name: "HS-S04 压力变送器", model: "HS-S04", hot: false, summary: "气路与液路压力监测。", specs: [["量程", "0–1.0 MPa"], ["精度", "0.5% FS"], ["接口", "G1/4"]] },
+      { id: "hs-d750", cat: "servo", name: "HS-D750 伺服驱动器", model: "HS-D750", hot: true, summary: "支持脉冲与总线双模式。", specs: [["功率", "750 W"], ["总线", "EtherCAT"], ["编码器", "23 bit"]] },
+      { id: "hs-m400", cat: "servo", name: "HS-M400 伺服电机", model: "HS-M400", hot: false, summary: "低惯量电机，匹配 HS-D 系列。", specs: [["功率", "400 W"], ["额定转速", "3000 rpm"], ["法兰", "60 mm"]] },
+      { id: "hs-g50", cat: "gripper", name: "HS-G50 平行电动夹爪", model: "HS-G50", hot: true, summary: "可调夹持力，适合 3C 上下料。", specs: [["行程", "50 mm"], ["夹持力", "20–80 N"], ["重复精度", "±0.02 mm"]] },
+      { id: "hs-g20", cat: "gripper", name: "HS-G20 柔性夹爪", model: "HS-G20", hot: false, summary: "软包与异形件抓取。", specs: [["行程", "20 mm"], ["材质", "食品级硅胶可选"], ["控制", "IO / 总线"]] },
+      { id: "hs-vbar", cat: "vision", name: "HS-V 条形光源", model: "HS-VBAR", hot: false, summary: "外观缺陷检测补光。", specs: [["长度", "100–600 mm"], ["颜色", "白 / 红 / 蓝"], ["防护", "IP54"]] },
+      { id: "hs-vring", cat: "vision", name: "HS-V 环形光源", model: "HS-VRING", hot: false, summary: "定位与读码工位照明。", specs: [["外径", "60–180 mm"], ["角度", "0° / 30° / 60°"], ["供电", "24 V"]] }
+    ];
+
+    const industries = [
+      { id: "electronics", name: "3C 电子", summary: "贴装、锁附和检测工位需要稳定节拍与小体积执行件。", products: "谐波减速机、直线模组、电动夹爪、视觉光源" },
+      { id: "energy", name: "新能源装备", summary: "电芯搬运和模组装配对定位精度与洁净度要求更高。", products: "丝杠模组、伺服驱动、激光位移传感器" },
+      { id: "logistics", name: "物流分拣", summary: "高速分拣线需要可靠的往复机构和状态检测。", products: "同步带模组、接近传感、伺服电机" },
+      { id: "medical", name: "医疗器械", summary: "装配与检测设备强调低振动、可追溯和稳定交付。", products: "行星减速机、压力变送器、柔性夹爪" },
+      { id: "auto", name: "汽车零部件", summary: "拧紧、压装和尺寸检测需要成套传动与传感。", products: "减速机、伺服驱动、激光位移传感器" },
+      { id: "pack", name: "包装机械", summary: "开箱、装填和封口工位需要耐用的直线运动单元。", products: "直线模组、电动夹爪、视觉光源" }
+    ];
+
+    const news = [
+      { id: "n1", cat: "company", title: "衡石精密完成直线模组产线升级", date: "2026-11-18", excerpt: "新产线把丝杠模组的装配节拍缩短，并增加出厂全检工位。" },
+      { id: "n2", cat: "company", title: "宁波交付中心投入试运行", date: "2026-09-02", excerpt: "华东客户可在交付中心完成选型确认、样机联调和备件领取。" },
+      { id: "n3", cat: "company", title: "衡石精密通过质量体系年度监督审核", date: "2026-06-21", excerpt: "审核覆盖设计开发、来料检验和售后闭环。" },
+      { id: "n4", cat: "expo", title: "衡石精密参加华南国际工业博览会", date: "2026-10-12", excerpt: "现场展示协作机器人腕部模组和电芯搬运方案。" },
+      { id: "n5", cat: "expo", title: "上海工业自动化展接待设备厂客户", date: "2026-08-26", excerpt: "展台重点演示 HS-L120 模组与 HS-G50 夹爪的联调。" },
+      { id: "n6", cat: "expo", title: "宁波智造装备对接会发布选型手册", date: "2026-04-15", excerpt: "手册按行业列出常用传动与传感组合。" },
+      { id: "n7", cat: "product", title: "HS-S10 激光位移传感器开放 EtherCAT 版本", date: "2026-12-03", excerpt: "新版本可直接接入主流运动控制器。" },
+      { id: "n8", cat: "product", title: "HS-R20 谐波减速机增加中空走线规格", date: "2026-07-09", excerpt: "中空结构便于腕部电缆穿过，减少外部拖链。" },
+      { id: "n9", cat: "product", title: "视觉光源新增 60 度环形型号", date: "2026-03-28", excerpt: "适合金属件表面划伤检测。" }
+    ];
+
+    const videos = [
+      { id: "v1", cat: "企业视频", title: "衡石精密工厂导览", copy: "演示页用图文说明代替外部视频文件。内容包括来料检验、减速机装配和出厂测试。" },
+      { id: "v2", cat: "企业视频", title: "交付中心介绍", copy: "介绍宁波交付中心的选型、联调和备件服务流程。" },
+      { id: "v3", cat: "产品视频", title: "HS-L120 模组往复演示", copy: "说明同步带模组在搬运工位中的行程、速度和重复定位表现。" },
+      { id: "v4", cat: "产品视频", title: "HS-G50 夹爪上下料", copy: "说明夹持力调节和与直线模组的节拍配合。" }
+    ];
+
+    const downloads = [
+      { id: "d1", name: "衡石精密产品手册", type: "TXT", body: "衡石精密产品手册\n\n精密减速机、直线模组、工业传感器、伺服驱动、电动夹爪、视觉光源。\n服务热线 400-860-2718\n" },
+      { id: "d2", name: "行业选型指南", type: "TXT", body: "行业选型指南\n\n3C 电子：腕部减速机 + 夹爪\n新能源：丝杠模组 + 激光位移\n物流分拣：同步带模组\n" },
+      { id: "d3", name: "质量与交付说明", type: "TXT", body: "质量与交付说明\n\n标准品 7 个工作日发货。定制品按图纸确认后排产。\n" }
+    ];
+
+    const newsCats = { company: "企业新闻", expo: "展会资讯", product: "产品资讯" };
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const main = $("#main");
+
+    function icon() {
+      return `<svg viewBox="0 0 280 180" width="280" height="180" aria-hidden="true"><rect x="18" y="28" width="244" height="124" rx="18" fill="#16324f"/><circle cx="86" cy="90" r="34" fill="#f6f3ee"/><circle cx="86" cy="90" r="14" fill="#16324f"/><circle cx="188" cy="90" r="34" fill="#c46b2c"/><circle cx="188" cy="90" r="14" fill="#f6f3ee"/><rect x="124" y="78" width="28" height="24" rx="4" fill="#d7e3ee"/></svg>`;
+    }
+
+    function productCard(p) {
+      return `<article class="product-card"><a href="#/product/${p.id}"><div class="thumb">${icon()}</div><div class="body"><div class="meta">${p.model}</div><h3>${p.name}</h3><p class="lead">${p.summary}</p></div></a></article>`;
+    }
+
+    function pageBanner(title, crumb) {
+      return `<section class="page-banner"><div class="wrap"><div class="crumb">${crumb}</div><h1 class="page-title">${title}</h1></div></section>`;
+    }
+
+    function homeView() {
+      const hot = products.filter(p => p.hot);
+      return `
+        <section class="hero" aria-label="首页焦点图">
+          <div class="hero-slide active" data-slide="0">
+            <div class="wrap hero-grid">
+              <div>
+                <div class="kicker">精密传动与传感</div>
+                <h1>让智能装备的每一个工位更稳</h1>
+                <p>衡石精密为设备制造商提供减速机、直线模组、传感器和执行件，覆盖选型、样机和批量交付。</p>
+                <a class="btn" href="#/products">查看产品</a>
+                <div class="dots" data-dots></div>
+              </div>
+              <div class="hero-art">${icon()}</div>
+            </div>
+          </div>
+          <div class="hero-slide" data-slide="1">
+            <div class="wrap hero-grid">
+              <div>
+                <div class="kicker">从样件到量产</div>
+                <h1>按工位交付成套组件</h1>
+                <p>同一套接口约定覆盖机械、电气和检测，缩短设备厂的联调时间。</p>
+                <a class="btn" href="#/service">了解服务</a>
+                <div class="dots" data-dots></div>
+              </div>
+              <div class="hero-art">${icon()}</div>
+            </div>
+          </div>
+          <div class="hero-slide" data-slide="2">
+            <div class="wrap hero-grid">
+              <div>
+                <div class="kicker">行业方案</div>
+                <h1>服务 3C、新能源与物流装备</h1>
+                <p>按行业给出常用组合，方便工艺和采购一起确认型号。</p>
+                <a class="btn" href="#/industries">查看行业</a>
+                <div class="dots" data-dots></div>
+              </div>
+              <div class="hero-art">${icon()}</div>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="wrap hot-layout">
+            <div>
+              <h2>热门产品</h2>
+              <p class="lead">优先展示设备厂复购较多的型号，可进入产品中心按类别筛选。</p>
+              <p><a class="btn" href="#/products">更多产品</a></p>
+            </div>
+            <div class="card-row">${hot.map(productCard).join("")}</div>
+          </div>
+        </section>
+        <section class="section about-band">
+          <div class="wrap about-grid">
+            <div>
+              <h2>走进衡石</h2>
+              <p class="lead">衡石精密科技有限公司成立于 2012 年，专注精密传动与工业传感组件。团队服务设备厂的机械、电气和工艺工程师，把常用型号做成可快速替换的标准件。</p>
+              <p><a class="btn btn-line" href="#/about">探索更多</a></p>
+            </div>
+            <div class="plain-card">
+              <h3>交付节奏</h3>
+              <p class="lead">标准品按库存发货，定制品在图纸确认后进入排产。华东地区由宁波交付中心支持联调。</p>
+            </div>
+          </div>
+          <div class="wrap stats">
+            <div class="stat"><strong>28000+ m²</strong><span>生产与检测场地</span></div>
+            <div class="stat"><strong>860+ 万</strong><span>年交付件数</span></div>
+            <div class="stat"><strong>96 项</strong><span>授权专利</span></div>
+            <div class="stat"><strong>28 个</strong><span>服务行业</span></div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="wrap">
+            <div class="section-head"><div><h2>行业应用</h2><p class="lead">按设备类型给出常用产品组合。</p></div><a class="btn btn-line" href="#/industries">查看更多</a></div>
+            <div class="industry-grid">${industries.slice(0, 3).map(i => `<article class="industry-card"><a href="#/industry/${i.id}"><div class="thumb">${icon()}</div><div class="body"><h3>${i.name}</h3><p class="lead">${i.summary}</p></div></a></article>`).join("")}</div>
+          </div>
+        </section>
+        <section class="section about-band">
+          <div class="wrap">
+            <div class="section-head"><div><h2>合作伙伴</h2><p class="lead">与装备制造商、系统集成商一起完成工位交付。</p></div><a class="btn btn-line" href="#/service/partners">与我们合作</a></div>
+            <div class="partner-row">${["北辰装备","澜科自动化","启程物流","禾川医疗","远峰电子","嘉木包装"].map(n => `<div class="partner">${n}</div>`).join("")}</div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="wrap">
+            <div class="section-head"><div><h2>新闻资讯</h2><p class="lead">企业动态、展会和产品更新。</p></div>
+              <div class="tabs" id="home-news-tabs">
+                <button type="button" class="active" data-cat="company">企业新闻</button>
+                <button type="button" data-cat="expo">展会资讯</button>
+                <button type="button" data-cat="product">产品资讯</button>
+              </div>
+            </div>
+            <div id="home-news"></div>
+          </div>
+        </section>`;
+    }
+
+    function renderHomeNews(cat) {
+      const list = news.filter(n => n.cat === cat);
+      const featured = list.slice(0, 2);
+      const rest = list.slice(2);
+      $("#home-news").innerHTML = `<div class="news-feature"><div class="news-grid" style="grid-template-columns:1fr 1fr">${featured.map(n => `<article class="news-card"><a href="#/news/${n.id}"><div class="thumb">${icon()}</div><div class="body"><div class="meta">${n.date}</div><h3>${n.title}</h3><p class="lead">${n.excerpt}</p></div></a></article>`).join("")}</div><div class="news-list">${(rest.length ? rest : list).map(n => `<a href="#/news/${n.id}"><div class="mini"></div><div><div class="meta">${n.date}</div><strong>${n.title}</strong></div></a>`).join("")}</div></div><p style="margin-top:16px"><a class="btn btn-line" href="#/news/${cat}">查看更多</a></p>`;
+    }
+
+    function aboutView(part) {
+      const tabs = [["", "公司简介"], ["history", "发展历程"], ["culture", "企业文化"], ["honor", "企业荣誉"], ["rd", "研发能力"]];
+      const current = part || "";
+      let body = "";
+      if (!part) {
+        body = `<div class="plain-card"><h3>公司简介</h3><p>衡石精密科技有限公司位于宁波，为智能装备提供精密减速机、直线模组、工业传感器、伺服驱动、电动夹爪和视觉光源。公司把常用规格做成标准品，把接口和安装尺寸写成可核对的样本，方便设备厂在设计阶段完成选型。</p><p>销售与应用工程一起对接客户，先确认节拍、负载和安装空间，再给出型号或定制建议。</p></div>`;
+      } else if (part === "history") {
+        body = `<div class="timeline">
+          <article><strong>2012</strong><p>衡石精密在宁波成立，从直线模组配件做起。</p></article>
+          <article><strong>2016</strong><p>建成减速机装配线，开始服务协作机器人客户。</p></article>
+          <article><strong>2020</strong><p>传感器与伺服驱动纳入同一交付目录。</p></article>
+          <article><strong>2024</strong><p>宁波交付中心立项，覆盖选型确认和备件。</p></article>
+          <article><strong>2026</strong><p>直线模组产线完成升级，增加出厂全检。</p></article>
+        </div>`;
+      } else if (part === "culture") {
+        body = `<div class="three"><article class="plain-card"><h3>使命</h3><p>让装备工位用上稳定、可替换的精密组件。</p></article><article class="plain-card"><h3>做法</h3><p>先核对工况，再给型号；变更留下记录。</p></article><article class="plain-card"><h3>质量</h3><p>关键尺寸全检，出厂附检测记录。</p></article></div>`;
+      } else if (part === "honor") {
+        body = `<div class="three"><article class="plain-card"><h3>高新技术企业</h3><p>持续投入传动与检测产品开发。</p></article><article class="plain-card"><h3>质量体系</h3><p>覆盖设计、采购、生产和售后。</p></article><article class="plain-card"><h3>专利积累</h3><p>围绕中空走线、夹持调节和模组密封。</p></article></div>`;
+      } else {
+        body = `<div class="plain-card"><h3>研发能力</h3><p>研发团队覆盖机械结构、运动控制和检测应用。样品阶段提供安装图、接线图和测试记录，方便客户在自己的设备上复测。</p></div>`;
+      }
+      return `${pageBanner("关于衡石", "首页 / 关于衡石")}<div class="wrap subnav">${tabs.map(([id, label]) => `<a class="${current === id ? "active" : ""}" href="#/about${id ? "/" + id : ""}">${label}</a>`).join("")}</div><section class="section"><div class="wrap">${body}</div></section>`;
+    }
+
+    function productsView(catId, query) {
+      const cat = categories.find(c => c.id === catId);
+      const q = (query || "").trim();
+      let list = products.filter(p => !catId || p.cat === catId);
+      if (q) list = list.filter(p => (p.name + p.model + p.summary).includes(q));
+      return `${pageBanner(cat ? cat.name : "产品展示", "首页 / 产品展示" + (cat ? " / " + cat.name : ""))}
+        <section class="section"><div class="wrap catalog">
+          <aside class="side"><strong>产品中心</strong><a class="${!catId ? "active" : ""}" href="#/products">全部产品</a>${categories.map(c => `<a class="${c.id === catId ? "active" : ""}" href="#/products/${c.id}">${c.name}</a>`).join("")}</aside>
+          <div>
+            <form class="toolbar" id="product-filter">
+              <input name="q" value="${q.replace(/"/g, "&quot;")}" placeholder="在当前列表中搜索型号或名称">
+              <button class="btn" type="submit">搜索</button>
+            </form>
+            <p class="meta">共 ${list.length} 个型号</p>
+            <div class="product-grid">${list.map(productCard).join("") || "<p>没有找到匹配型号。</p>"}</div>
+          </div>
+        </div></section>`;
+    }
+
+    function productView(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return notFound();
+      const cat = categories.find(c => c.id === p.cat);
+      const related = products.filter(item => item.cat === p.cat && item.id !== p.id).slice(0, 3);
+      return `${pageBanner(p.name, `首页 / 产品展示 / ${cat.name}`)}
+        <section class="section"><div class="wrap">
+          <article class="detail"><div class="thumb" style="height:auto;min-height:240px">${icon()}</div><div>
+            <div class="meta">型号 ${p.model} · ${cat.name}</div>
+            <h2>${p.name}</h2>
+            <p class="lead">${p.summary}</p>
+            <table class="spec">${p.specs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+            <p style="margin-top:18px"><a class="btn" href="#/contact">索取选型建议</a> <a class="btn btn-line" href="#/products/${p.cat}">返回类别</a></p>
+          </div></article>
+          <h3 style="margin-top:32px">同类产品</h3>
+          <div class="product-grid">${related.map(productCard).join("")}</div>
+        </div></section>`;
+    }
+
+    function industriesView() {
+      return `${pageBanner("行业应用", "首页 / 行业应用")}<section class="section"><div class="wrap industry-grid">${industries.map(i => `<article class="industry-card"><a href="#/industry/${i.id}"><div class="thumb">${icon()}</div><div class="body"><h3>${i.name}</h3><p class="lead">${i.summary}</p></div></a></article>`).join("")}</div></section>`;
+    }
+
+    function industryView(id) {
+      const item = industries.find(i => i.id === id);
+      if (!item) return notFound();
+      return `${pageBanner(item.name, "首页 / 行业应用 / " + item.name)}<section class="section"><div class="wrap plain-card"><p>${item.summary}</p><p><strong>常用产品：</strong>${item.products}</p><p><a class="btn" href="#/contact">沟通工况</a></p></div></section>`;
+    }
+
+    function serviceView(part) {
+      const tabs = [["", "定制服务"], ["network", "交付网络"], ["after", "售后服务"], ["partners", "合作伙伴"]];
+      const current = part || "";
+      const map = {
+        "": `<div class="three"><article class="plain-card"><h3>1. 确认工况</h3><p>收集负载、节拍、安装空间和通讯方式。</p></article><article class="plain-card"><h3>2. 给出方案</h3><p>提供标准型号，或按图纸调整行程与接口。</p></article><article class="plain-card"><h3>3. 样机联调</h3><p>在交付中心或客户现场核对重复定位和节拍。</p></article></div>`,
+        network: `<div class="plain-card"><h3>交付网络</h3><p>宁波交付中心负责华东选型与备件。华南和华北由合作集成商协助到场联调。标准品按库存发货，定制品在图纸确认后排产。</p></div>`,
+        after: `<div class="plain-card"><h3>售后服务</h3><p>质保期内非人为损坏可申请检修。请提供型号、出厂编号和故障现象，应用工程师会先远程判断，再决定是否返厂。</p></div>`,
+        partners: `<div class="partner-row">${["北辰装备","澜科自动化","启程物流","禾川医疗","远峰电子","嘉木包装"].map(n => `<div class="partner">${n}</div>`).join("")}</div>`
+      };
+      return `${pageBanner("服务支持", "首页 / 服务支持")}<div class="wrap subnav">${tabs.map(([id, label]) => `<a class="${current === id ? "active" : ""}" href="#/service${id ? "/" + id : ""}">${label}</a>`).join("")}</div><section class="section"><div class="wrap">${map[current] || map[""]}</div></section>`;
+    }
+
+    function newsView(part) {
+      const article = news.find(n => n.id === part);
+      if (article) {
+        return `${pageBanner(article.title, "首页 / 新闻资讯 / " + newsCats[article.cat])}<section class="section"><div class="wrap plain-card"><div class="meta">${article.date} · ${newsCats[article.cat]}</div><p>${article.excerpt}</p><p>这是演示站点中的新闻正文。正式发布时可把完整稿件写进同一页面的数据里，无需另建后台。</p><p><a class="btn btn-line" href="#/news/${article.cat}">返回列表</a></p></div></section>`;
+      }
+      const cat = newsCats[part] ? part : "";
+      const list = news.filter(n => !cat || n.cat === cat);
+      return `${pageBanner(cat ? newsCats[cat] : "新闻资讯", "首页 / 新闻资讯")}<div class="wrap subnav"><a class="${!cat ? "active" : ""}" href="#/news">全部</a>${Object.entries(newsCats).map(([id, label]) => `<a class="${cat === id ? "active" : ""}" href="#/news/${id}">${label}</a>`).join("")}</div><section class="section"><div class="wrap news-grid">${list.map(n => `<article class="news-card"><a href="#/news/${n.id}"><div class="thumb">${icon()}</div><div class="body"><div class="meta">${n.date} · ${newsCats[n.cat]}</div><h3>${n.title}</h3><p class="lead">${n.excerpt}</p></div></a></article>`).join("")}</div></section>`;
+    }
+
+    function videosView() {
+      return `${pageBanner("视频中心", "首页 / 视频中心")}<section class="section"><div class="wrap product-grid">${videos.map(v => `<article class="plain-card video-card"><button type="button" data-video="${v.id}"><div class="thumb">${icon()}<div class="play">▶</div></div><div class="body"><div class="meta">${v.cat}</div><h3>${v.title}</h3></div></button></article>`).join("")}</div></section>`;
+    }
+
+    function downloadsView() {
+      return `${pageBanner("资料下载", "首页 / 资料下载")}<section class="section"><div class="wrap" style="display:grid;gap:12px">${downloads.map(d => `<div class="download-item"><div><strong>${d.name}</strong><div class="meta">${d.type} · 由当前页面生成</div></div><button class="btn" type="button" data-download="${d.id}">下载</button></div>`).join("")}</div></section>`;
+    }
+
+    function contactView() {
+      return `${pageBanner("联系我们", "首页 / 联系我们")}<section class="section"><div class="wrap detail"><div><h2>销售与应用支持</h2><p>服务热线 400-860-2718</p><p>邮箱 sales@hengshi-precision.example</p><p>地址 浙江省宁波市高新区凌云路 18 号</p><p class="note">留言只在当前浏览器里校验并提示结果，不会发送到服务器。</p></div>
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <label class="field">姓名<input name="name" required maxlength="40"></label>
+            <label class="field">电话<input name="phone" required maxlength="20"></label>
+            <label class="field full">需求说明<textarea name="need" rows="4" required maxlength="400"></textarea></label>
+          </div>
+          <p id="form-msg" class="note" role="status"></p>
+          <button class="btn" type="submit">提交留言</button>
+        </form></div></section>`;
+    }
+
+    function notFound() {
+      return `${pageBanner("页面不存在", "首页")}<section class="section"><div class="wrap"><p>没有找到这个栏目。</p><a class="btn" href="#/">返回首页</a></div></section>`;
+    }
+
+    function parseRoute() {
+      const raw = (location.hash || "#/").replace(/^#/, "");
+      const [path, queryString] = raw.split("?");
+      const parts = path.split("/").filter(Boolean);
+      const query = new URLSearchParams(queryString || "");
+      return { parts, query };
+    }
+
+    function setNav(parts) {
+      const key = parts[0] || "home";
+      document.querySelectorAll("[data-nav]").forEach(a => {
+        if (a.dataset.nav === key || (key === "product" && a.dataset.nav === "products") || (key === "industry" && a.dataset.nav === "industries")) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    }
+
+    function render() {
+      const { parts, query } = parseRoute();
+      const [a, b] = parts;
+      let html = "";
+      if (!a) html = homeView();
+      else if (a === "about") html = aboutView(b);
+      else if (a === "products") html = productsView(b, query.get("q") || "");
+      else if (a === "product") html = productView(b);
+      else if (a === "industries") html = industriesView();
+      else if (a === "industry") html = industryView(b);
+      else if (a === "service") html = serviceView(b);
+      else if (a === "news") html = newsView(b);
+      else if (a === "videos") html = videosView();
+      else if (a === "downloads") html = downloadsView();
+      else if (a === "contact") html = contactView();
+      else html = notFound();
+      main.innerHTML = html;
+      setNav(parts);
+      document.title = (a ? main.querySelector("h1,h2")?.textContent + " · " : "") + "衡石精密科技有限公司";
+      window.scrollTo(0, 0);
+      closeMenu();
+      if (!a) {
+        renderHomeNews("company");
+        startHero();
+        bindHomeNews();
+      }
+      bindPage();
+    }
+
+    let heroTimer = 0;
+    function startHero() {
+      clearInterval(heroTimer);
+      const slides = [...document.querySelectorAll(".hero-slide")];
+      let index = 0;
+      const paint = () => {
+        slides.forEach((slide, i) => slide.classList.toggle("active", i === index));
+        document.querySelectorAll("[data-dots]").forEach(box => {
+          box.innerHTML = slides.map((_, i) => `<button type="button" class="${i === index ? "active" : ""}" data-goto="${i}" aria-label="第 ${i + 1} 张"></button>`).join("");
+        });
+      };
+      paint();
+      heroTimer = setInterval(() => { index = (index + 1) % slides.length; paint(); }, 5000);
+      $(".hero").onclick = (e) => {
+        const btn = e.target.closest("[data-goto]");
+        if (!btn) return;
+        index = Number(btn.dataset.goto);
+        paint();
+      };
+    }
+
+    function bindHomeNews() {
+      $("#home-news-tabs").onclick = (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        $("#home-news-tabs").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+        renderHomeNews(btn.dataset.cat);
+      };
+    }
+
+    function bindPage() {
+      const filter = $("#product-filter");
+      if (filter) {
+        filter.onsubmit = (e) => {
+          e.preventDefault();
+          const q = new FormData(filter).get("q").toString().trim();
+          const { parts } = parseRoute();
+          const cat = parts[1] ? "/" + parts[1] : "";
+          location.hash = "#/products" + cat + (q ? "?q=" + encodeURIComponent(q) : "");
+        };
+      }
+      const form = $("#contact-form");
+      if (form) {
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const data = new FormData(form);
+          const name = data.get("name").toString().trim();
+          const phone = data.get("phone").toString().trim();
+          const need = data.get("need").toString().trim();
+          const msg = $("#form-msg");
+          if (!name || !phone || !need) {
+            msg.className = "err";
+            msg.textContent = "请填写姓名、电话和需求说明。";
+            return;
+          }
+          if (!/^[\d+\-\s]{6,20}$/.test(phone)) {
+            msg.className = "err";
+            msg.textContent = "请填写有效电话。";
+            return;
+          }
+          msg.className = "ok";
+          msg.textContent = "留言已在本页记录。演示站点不会发送到服务器。";
+          form.reset();
+        };
+      }
+      main.querySelectorAll("[data-video]").forEach(btn => {
+        btn.onclick = () => {
+          const item = videos.find(v => v.id === btn.dataset.video);
+          $("#video-title").textContent = item.title;
+          $("#video-copy").textContent = item.copy;
+          $("#video-overlay").classList.add("open");
+        };
+      });
+      main.querySelectorAll("[data-download]").forEach(btn => {
+        btn.onclick = () => {
+          const item = downloads.find(d => d.id === btn.dataset.download);
+          const blob = new Blob([item.body], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = item.name + ".txt";
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+      });
+    }
+
+    function fillChrome() {
+      $("#product-sub").innerHTML = categories.map(c => `<li><a href="#/products/${c.id}">${c.name}</a></li>`).join("");
+      $("#footer-products").innerHTML = categories.map(c => `<li><a href="#/products/${c.id}">${c.name}</a></li>`).join("");
+      $("#mobile-panel").innerHTML = `
+        <a href="#/">首页</a>
+        <div class="mobile-group">关于衡石</div>
+        <a href="#/about">公司简介</a><a href="#/about/history">发展历程</a><a href="#/about/rd">研发能力</a>
+        <div class="mobile-group">产品展示</div>
+        <a href="#/products">全部产品</a>
+        ${categories.map(c => `<a href="#/products/${c.id}">${c.name}</a>`).join("")}
+        <a href="#/industries">行业应用</a>
+        <a href="#/service">服务支持</a>
+        <a href="#/news">新闻资讯</a>
+        <a href="#/videos">视频中心</a>
+        <a href="#/downloads">资料下载</a>
+        <a href="#/contact">联系我们</a>`;
+    }
+
+    function closeMenu() {
+      $("#mobile-panel").classList.remove("open");
+      $("#menu-open").setAttribute("aria-expanded", "false");
+    }
+
+    function runSearch(q) {
+      const query = q.trim();
+      const box = $("#search-results");
+      if (!query) { box.innerHTML = "<p class='note'>输入产品、行业或新闻关键词。</p>"; return; }
+      const hits = [
+        ...products.filter(p => (p.name + p.model + p.summary).includes(query)).map(p => [`#/product/${p.id}`, p.name, "产品"]),
+        ...industries.filter(i => (i.name + i.summary + i.products).includes(query)).map(i => [`#/industry/${i.id}`, i.name, "行业"]),
+        ...news.filter(n => (n.title + n.excerpt).includes(query)).map(n => [`#/news/${n.id}`, n.title, "新闻"])
+      ];
+      box.innerHTML = hits.length ? hits.map(([href, title, type]) => `<a href="${href}"><span>${title}</span><span class="meta">${type}</span></a>`).join("") : "<p class='note'>没有找到相关内容。</p>";
+    }
+
+    fillChrome();
+    window.addEventListener("hashchange", render);
+    let menuLock = 0;
+    $("#menu-open").onclick = (event) => {
+      event.preventDefault();
+      const now = Date.now();
+      if (now - menuLock < 450) return;
+      menuLock = now;
+      const open = !$("#mobile-panel").classList.contains("open");
+      $("#mobile-panel").classList.toggle("open", open);
+      $("#menu-open").setAttribute("aria-expanded", String(open));
+    };
+    $("#mobile-panel").onclick = (e) => { if (e.target.closest("a")) closeMenu(); };
+    $("#search-open").onclick = () => { $("#search-overlay").classList.add("open"); $("#search-input").focus(); runSearch(""); };
+    $("#search-close").onclick = () => $("#search-overlay").classList.remove("open");
+    $("#search-overlay").onclick = (e) => { if (e.target.id === "search-overlay") $("#search-overlay").classList.remove("open"); };
+    $("#search-input").oninput = (e) => runSearch(e.target.value);
+    $("#search-results").onclick = () => $("#search-overlay").classList.remove("open");
+    $("#video-close").onclick = () => $("#video-overlay").classList.remove("open");
+    $("#video-overlay").onclick = (e) => { if (e.target.id === "video-overlay") $("#video-overlay").classList.remove("open"); };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        $("#search-overlay").classList.remove("open");
+        $("#video-overlay").classList.remove("open");
+        closeMenu();
+      }
+    });
+    render();
+  </script>
+</body>
+</html>
